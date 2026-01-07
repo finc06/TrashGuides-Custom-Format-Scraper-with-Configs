@@ -1,0 +1,23 @@
+# Node.js
+node_modules/
+package-lock.json
+package.json
+
+# Scraper output files
+custom_formats.csv
+custom_formats.json
+custom_formats_list.txt
+
+# Temporary files
+helpfullinks.txt
+lastoutput.txt
+
+# Claude Code
+.claude/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

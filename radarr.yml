@@ -1,0 +1,238 @@
+radarr:
+  ################ RADARR 4k INSTANCE ##################
+  radarr4k:
+    base_url: !secret radarr4k_url
+    api_key: !secret radarr4k_api_key
+
+    quality_definition:
+      type: movie
+      preferred_ratio: !secret quality_ratio
+
+    media_naming:
+      folder: default
+      movie:
+        rename: true
+        standard: plex-tmdb
+
+    include:
+      # Needed templates
+      - template: radarr-quality-definition-movie
+      # UHD bluray templates
+      - template: radarr-quality-profile-uhd-bluray-web
+      - template: radarr-custom-formats-uhd-bluray-web
+
+    custom_formats:
+
+      ######################## UHD PROFILE SETTINGS ##############################
+
+      # Audio - Penalize lossless formats that require transcoding in Plex
+      - trash_ids:
+          - 496f355514737f7d83bf7aa4d24f8169 # TrueHD ATMOS
+          - 2f22d89048b01681dde8afe203bf2e95 # DTS X
+          - dcf3ec6938fa32445f590a4da84256cd # DTS-HD MA
+        assign_scores_to:
+          - name: UHD Bluray + WEB
+            score: -50
+
+      # Audio - Bonus formats that play easily in Plex
+      - trash_ids:
+          - 240770601cc226190c367ef59aba7463 # AAC
+          - c2998bd0d90ed5621d8df281e839436e # DD
+        assign_scores_to:
+          - name: UHD Bluray + WEB
+            score: 10
+
+      # Movie Versions
+      # Uncomment any of the following lines to prefer these movie versions
+      - trash_ids:
+          # - 570bc9ebecd92723d2d21500f4be314c # Remaster
+          # - eca37840c13c6ef2dd0262b141a5482f # 4K Remaster
+          # - e0c07d59beb37348e975a930d5e50319 # Criterion Collection
+          # - 9d27d9d2181838f76dee150882bdc58c # Masters of Cinema
+          # - db9b4c4b53d312a3ca5f1378f6440fc9 # Vinegar Syndrome
+          # - 957d0f44b592285f26449575e8b1167e # Special Edition
+          # - eecf3a857724171f968a66cb5719e152 # IMAX
+          # - 9f6cbff8cfe4ebbc1bde14c7b7bec0de # IMAX Enhanced
+        assign_scores_to:
+          - name: UHD Bluray + WEB
+
+      # Optional - Uncomment to enable
+      - trash_ids:
+          # - b6832f586342ef70d9c128d40c07b872 # Bad Dual Groups
+          # - cc444569854e9de0b084ab2b8b1532b2 # Black and White Editions
+          # - 90cedc1fea7ea5d11298bebd3d1d3223 # EVO (no WEBDL)
+          # - ae9b7c9ebde1f3bd336a8cbd1ec4c5e5 # No-RlsGroup
+          # - 7357cf5161efbf8c4d5d0c30b4815ee2 # Obfuscated
+          # - 5c44f52a8714fdd79bb4d98e2673be1f # Retags
+          # - f537cf427b64c38c8e36298f657e4828 # Scene
+        assign_scores_to:
+          - name: UHD Bluray + WEB
+
+      # x265 Handling
+      - trash_ids:
+          # Uncomment to allow x265 HD releases with HDR/DV
+          - dc98083864ea246d05a42df0d05f81cc # x265 (HD)
+        assign_scores_to:
+          - name: UHD Bluray + WEB
+            score: 0
+
+      - trash_ids:
+          - 839bea857ed2c0a8e084f3cbdbd65ecb # x265 (no HDR/DV)
+        assign_scores_to:
+          - name: UHD Bluray + WEB
+
+      # HDR/DV Handling
+      - trash_ids:
+          # Comment out if fully DV compatible
+          - 923b6abef9b17f937fab56cfcf89e1f1 # DV (WEBDL)
+          # HDR10+ Boost - Uncomment if devices support HDR10+
+          # - b17886cb4158d9fea189859409975758 # HDR10Plus Boost
+          # - 55a5b50cb416dea5a50c4955896217ab # DV HDR10+ Boost
+        assign_scores_to:
+          - name: UHD Bluray + WEB
+
+      # SDR Handling
+      # Only ever use ONE of the following custom formats:
+      # SDR - block ALL SDR releases
+      # SDR (no WEBDL) - block UHD/4k Remux and Bluray encode SDR, but allow SDR WEB
+      - trash_ids:
+          - 9c38ebb7384dada637be8899efa68e6f # SDR
+          # - 25c12f78430a3a23413652cbd1d48d77 # SDR (no WEBDL)
+        assign_scores_to:
+          - name: UHD Bluray + WEB
+
+  ################ RADARR HD INSTANCE ##################
+  radarr:
+    base_url: !secret radarr_url
+    api_key: !secret radarr_api_key
+
+    quality_definition:
+      type: movie
+      preferred_ratio: !secret quality_ratio
+
+    media_naming:
+      folder: default
+      movie:
+        rename: true
+        standard: plex-tmdb
+
+    quality_profiles:
+      - name: Remux-1080p - Anime
+        min_format_score: 0
+
+    include:
+      # Needed templates
+      - template: radarr-quality-definition-movie
+      # HD templates
+      - template: radarr-quality-profile-hd-bluray-web
+      - template: radarr-custom-formats-hd-bluray-web
+      # Anime templates
+      - template: radarr-quality-profile-anime
+      - template: radarr-custom-formats-anime
+
+    custom_formats:
+
+      ######################## HD PROFILE SETTINGS ##############################
+
+      # Audio - Penalize lossless formats that require transcoding in Plex
+      - trash_ids:
+          - 496f355514737f7d83bf7aa4d24f8169 # TrueHD ATMOS
+          - 2f22d89048b01681dde8afe203bf2e95 # DTS X
+          - dcf3ec6938fa32445f590a4da84256cd # DTS-HD MA
+        assign_scores_to:
+          - name: HD Bluray + WEB
+            score: -50
+
+      # Audio - Bonus formats that play easily in Plex
+      - trash_ids:
+          - 240770601cc226190c367ef59aba7463 # AAC
+          - c2998bd0d90ed5621d8df281e839436e # DD
+        assign_scores_to:
+          - name: HD Bluray + WEB
+            score: 10
+
+      # Movie Versions
+      # Uncomment any of the following lines to prefer these movie versions
+      - trash_ids:
+          # - 570bc9ebecd92723d2d21500f4be314c # Remaster
+          # - eca37840c13c6ef2dd0262b141a5482f # 4K Remaster
+          # - e0c07d59beb37348e975a930d5e50319 # Criterion Collection
+          # - 9d27d9d2181838f76dee150882bdc58c # Masters of Cinema
+          # - db9b4c4b53d312a3ca5f1378f6440fc9 # Vinegar Syndrome
+          # - 957d0f44b592285f26449575e8b1167e # Special Edition
+          # - eecf3a857724171f968a66cb5719e152 # IMAX
+          # - 9f6cbff8cfe4ebbc1bde14c7b7bec0de # IMAX Enhanced
+        assign_scores_to:
+          - name: HD Bluray + WEB
+
+      # Optional - Uncomment to enable
+      - trash_ids:
+          # - b6832f586342ef70d9c128d40c07b872 # Bad Dual Groups
+          # - cc444569854e9de0b084ab2b8b1532b2 # Black and White Editions
+          # - 90cedc1fea7ea5d11298bebd3d1d3223 # EVO (no WEBDL)
+          # - ae9b7c9ebde1f3bd336a8cbd1ec4c5e5 # No-RlsGroup
+          # - 7357cf5161efbf8c4d5d0c30b4815ee2 # Obfuscated
+          # - 5c44f52a8714fdd79bb4d98e2673be1f # Retags
+          # - f537cf427b64c38c8e36298f657e4828 # Scene
+        assign_scores_to:
+          - name: HD Bluray + WEB
+
+      # x265 Handling
+      - trash_ids:
+          # Uncomment to allow x265 HD releases with HDR/DV
+          - dc98083864ea246d05a42df0d05f81cc # x265 (HD)
+        assign_scores_to:
+          - name: HD Bluray + WEB
+            # score: 0
+
+      - trash_ids:
+          - 839bea857ed2c0a8e084f3cbdbd65ecb # x265 (no HDR/DV)
+        assign_scores_to:
+          - name: HD Bluray + WEB
+
+      ######################## ANIME PROFILE SETTINGS ##############################
+
+      # Audio - Penalize lossless formats that require transcoding in Plex
+      - trash_ids:
+          - 496f355514737f7d83bf7aa4d24f8169 # TrueHD ATMOS
+          - 2f22d89048b01681dde8afe203bf2e95 # DTS X
+          - dcf3ec6938fa32445f590a4da84256cd # DTS-HD MA
+        assign_scores_to:
+          - name: Remux-1080p - Anime
+            score: -50
+
+      # Audio - Bonus formats that play easily in Plex
+      - trash_ids:
+          - 240770601cc226190c367ef59aba7463 # AAC
+          - c2998bd0d90ed5621d8df281e839436e # DD
+        assign_scores_to:
+          - name: Remux-1080p - Anime
+            score: 10
+
+      # Uncensored Content
+      - trash_ids:
+          - 064af5f084a0a24458cc8ecd3220f93f # Uncensored
+        assign_scores_to:
+          - name: Remux-1080p - Anime
+            score: 0 # Adjust scoring as desired
+
+      # 10-bit Video
+      - trash_ids:
+          - a5d148168c4506b55cf53984107c396e # 10bit
+        assign_scores_to:
+          - name: Remux-1080p - Anime
+            score: 0 # Adjust scoring as desired
+
+      # Audio Priority - Prefer Dual Audio
+      - trash_ids:
+          - 4a3b087eea2ce012fcc1ce319259a3be # Anime Dual Audio
+        assign_scores_to:
+          - name: Remux-1080p - Anime
+            score: 2000 # Adjust scoring as desired
+
+      # Dubs Only
+      - trash_ids:
+          - b23eae459cc960816f2d6ba84af45055 # Dubs Only
+        assign_scores_to:
+          - name: Remux-1080p - Anime
+            score: 0 # Adjust scoring as desired

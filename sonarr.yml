@@ -1,0 +1,216 @@
+sonarr:
+  ################ SONARR 4k INSTANCE ##################
+  sonarr4k:
+    base_url: !secret sonarr4k_url
+    api_key: !secret sonarr4k_api_key
+
+    quality_definition:
+      type: series
+      preferred_ratio: !secret quality_ratio
+
+    media_naming:
+      series: default
+      season: default
+      episodes:
+        rename: true
+        standard: default
+        daily: default
+        anime: default
+
+    include:
+      # Needed templates
+      - template: sonarr-quality-definition-series
+      # WEB 2160p templates
+      - template: sonarr-v4-quality-profile-web-2160p
+      - template: sonarr-v4-custom-formats-web-2160p
+
+    custom_formats:
+
+      ######################## WEB 2160P PROFILE SETTINGS ##############################
+
+      # Audio - Penalize lossless formats that require transcoding in Plex
+      - trash_ids:
+          - 0d7824bb924701997f874e7ff7d4844a # TrueHD ATMOS
+          - 9d00418ba386a083fbf4d58235fc37ef # DTS X
+          - c429417a57ea8c41d57e6990a8b0033f # DTS-HD MA
+        assign_scores_to:
+          - name: WEB-2160p
+            score: -50
+
+      # Audio - Bonus formats that play easily in Plex
+      - trash_ids:
+          - a50b8a0c62274a7c38b09a9619ba9d86 # AAC
+          - dbe00161b08a25ac6154c55f95e6318d # DD
+        assign_scores_to:
+          - name: WEB-2160p
+            score: 10
+
+      # HDR/DV Handling
+      - trash_ids:
+          # Comment out if fully DV compatible
+          - 9b27ab6498ec0f31a3353992e19434ca # DV (WEBDL)
+          # HDR10+ Boost - Uncomment if devices support HDR10+
+          # - 0dad0a507451acddd754fe6dc3a7f5e7 # HDR10+ Boost
+          # - 385e9e8581d33133c3961bdcdeffb7b4 # DV HDR10+ Boost
+        assign_scores_to:
+          - name: WEB-2160p
+
+      # Optional - Uncomment to enable
+      - trash_ids:
+          # - 32b367365729d530ca1c124a0b180c64 # Bad Dual Groups
+          # - 82d40da2bc6923f41e14394075dd4b03 # No-RlsGroup
+          # - e1a997ddb54e3ecbfe06341ad323c458 # Obfuscated
+          # - 06d66ab109d4d2eddb2794d21526d140 # Retags
+          # - 1b3994c551cbb92a2c781af061f4ab44 # Scene
+        assign_scores_to:
+          - name: WEB-2160p
+
+      # x265 Handling
+      - trash_ids:
+          # Uncomment to allow x265 HD releases with HDR/DV
+          - 47435ece6b99a0b477caf360e79ba0bb # x265 (HD)
+        assign_scores_to:
+          - name: WEB-2160p
+            score: 0
+
+      - trash_ids:
+          - 9b64dff695c2115facf1b6ea59c9bd07 # x265 (no HDR/DV)
+        assign_scores_to:
+          - name: WEB-2160p
+
+      # SDR Handling
+      # Only ever use ONE of the following custom formats:
+      # SDR - block ALL SDR releases
+      # SDR (no WEBDL) - block UHD/4k Remux and Bluray encode SDR, but allow SDR WEB
+      - trash_ids:
+          - 2016d1676f5ee13a5b7257ff86ac9a93 # SDR
+          # - 83304f261cf516bb208c18c54c0adf97 # SDR (no WEBDL)
+        assign_scores_to:
+          - name: WEB-2160p
+
+  ################ SONARR 1080p INSTANCE ##################
+  sonarr:
+    base_url: !secret sonarr_url
+    api_key: !secret sonarr_api_key
+
+    quality_definition:
+      type: series
+      preferred_ratio: !secret quality_ratio
+
+    media_naming:
+      series: default
+      season: default
+      episodes:
+        rename: true
+        standard: default
+        daily: default
+        anime: default
+
+    quality_profiles:
+      - name: Remux-1080p - Anime
+        min_format_score: 0
+
+    include:
+      # Needed templates
+      - template: sonarr-quality-definition-series
+      # WEB 1080p templates
+      - template: sonarr-v4-quality-profile-web-1080p
+      - template: sonarr-v4-custom-formats-web-1080p
+      # WEB 2160p templates
+      - template: sonarr-v4-quality-profile-web-2160p
+      - template: sonarr-v4-custom-formats-web-2160p
+      # Anime templates
+      - template: sonarr-quality-definition-anime
+      - template: sonarr-v4-quality-profile-anime
+      - template: sonarr-v4-custom-formats-anime
+
+    custom_formats:
+
+      ######################## WEB 1080P PROFILE SETTINGS ##############################
+
+      # Audio - Penalize lossless formats that require transcoding in Plex
+      - trash_ids:
+          - 0d7824bb924701997f874e7ff7d4844a # TrueHD ATMOS
+          - 9d00418ba386a083fbf4d58235fc37ef # DTS X
+          - c429417a57ea8c41d57e6990a8b0033f # DTS-HD MA
+        assign_scores_to:
+          - name: WEB-1080p
+            score: -50
+
+      # Audio - Bonus formats that play easily in Plex
+      - trash_ids:
+          - a50b8a0c62274a7c38b09a9619ba9d86 # AAC
+          - dbe00161b08a25ac6154c55f95e6318d # DD
+        assign_scores_to:
+          - name: WEB-1080p
+            score: 10
+
+      # Optional - Uncomment to enable
+      - trash_ids:
+          # - 32b367365729d530ca1c124a0b180c64 # Bad Dual Groups
+          # - 82d40da2bc6923f41e14394075dd4b03 # No-RlsGroup
+          # - e1a997ddb54e3ecbfe06341ad323c458 # Obfuscated
+          # - 06d66ab109d4d2eddb2794d21526d140 # Retags
+          # - 1b3994c551cbb92a2c781af061f4ab44 # Scene
+        assign_scores_to:
+          - name: WEB-1080p
+
+      # x265 Handling
+      - trash_ids:
+          # Uncomment to allow x265 HD releases with HDR/DV
+          - 47435ece6b99a0b477caf360e79ba0bb # x265 (HD)
+        assign_scores_to:
+          - name: WEB-1080p
+            score: 0
+
+      - trash_ids:
+          - 9b64dff695c2115facf1b6ea59c9bd07 # x265 (no HDR/DV)
+        assign_scores_to:
+          - name: WEB-1080p
+
+      ######################## ANIME PROFILE SETTINGS ##############################
+
+      # Audio - Penalize lossless formats that require transcoding in Plex
+      - trash_ids:
+          - 0d7824bb924701997f874e7ff7d4844a # TrueHD ATMOS
+          - 9d00418ba386a083fbf4d58235fc37ef # DTS X
+          - c429417a57ea8c41d57e6990a8b0033f # DTS-HD MA
+        assign_scores_to:
+          - name: Remux-1080p - Anime
+            score: -50
+
+      # Audio - Bonus formats that play easily in Plex
+      - trash_ids:
+          - a50b8a0c62274a7c38b09a9619ba9d86 # AAC
+          - dbe00161b08a25ac6154c55f95e6318d # DD
+        assign_scores_to:
+          - name: Remux-1080p - Anime
+            score: 10
+
+      # Uncensored Content
+      - trash_ids:
+          - 026d5aadd1a6b4e550b134cb6c72b3ca # Uncensored
+        assign_scores_to:
+          - name: Remux-1080p - Anime
+            score: 0 # Adjust scoring as desired
+
+      # 10-bit Video
+      - trash_ids:
+          - b2550eb333d27b75833e25b8c2557b38 # 10bit
+        assign_scores_to:
+          - name: Remux-1080p - Anime
+            score: 0 # Adjust scoring as desired
+
+      # Audio Priority - Prefer Dual Audio
+      - trash_ids:
+          - 418f50b10f1907201b6cfdf881f467b7 # Anime Dual Audio
+        assign_scores_to:
+          - name: Remux-1080p - Anime
+            score: 2000 # Adjust scoring as desired
+
+      # Dubs Only
+      - trash_ids:
+          - 9c14d194486c4014d422adc64092d794 # Dubs Only
+        assign_scores_to:
+          - name: Remux-1080p - Anime
+            score: 0 # Adjust scoring as desired
